@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://efbyy5l73yyk"]
+
+[ext_resource type="Shader" uid="uid://5enucuu75ryn" path="res://portal.gdshader" id="1_0r486"]
+[ext_resource type="Script" uid="uid://1j7x0x3fy1fr" path="res://portal.gd" id="1_ef3v5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ryv5"]
+shader = ExtResource("1_0r486")
+shader_parameter/glow_color = Color(0.9, 0.7, 1, 1)
+shader_parameter/speed = 2.0
+shader_parameter/ring_count = 4.0
+
+[sub_resource type="Gradient" id="Gradient_gci8f"]
+offsets = PackedFloat32Array(0.015831135, 1)
+colors = PackedColorArray(0.36078432, 0.101960786, 0.59607846, 1, 0.36078432, 0.101960786, 0.59607846, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0ryv5"]
+gradient = SubResource("Gradient_gci8f")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ryv5"]
+size = Vector2(101, 96)
+
+[node name="portal" type="Area2D" unique_id=945318415]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ef3v5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=112647192]
+material = SubResource("ShaderMaterial_0ryv5")
+texture = SubResource("GradientTexture2D_0ryv5")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=861163701]
+amount = 30
+lifetime = 1.5
+emission_shape = 1
+emission_sphere_radius = 40.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.9642256, 0.80058134, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=731912184]
+position = Vector2(-0.5, -4)
+shape = SubResource("RectangleShape2D_0ryv5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c8mcjqxmas12h"]
+
+[ext_resource type="Script" uid="uid://dldi5usg750np" path="res://platefrome_mobile_verticale.gd" id="1_3ghtw"]
+[ext_resource type="Texture2D" uid="uid://bbmxl6ku4ytk5" path="res://assets/tileset (1).png" id="2_t1mty"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a02c"]
+size = Vector2(152, 23)
+
+[node name="PlatefromeMobile" type="Node2D" unique_id=1264765921]
+script = ExtResource("1_3ghtw")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=2063232108]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=302476293]
+z_index = 5
+scale = Vector2(3, 3)
+texture = ExtResource("2_t1mty")
+region_enabled = true
+region_rect = Rect2(3.9527931, 77.62578, 50.578457, 14.374222)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1257426923]
+z_index = 5
+position = Vector2(0, -10.5)
+shape = SubResource("RectangleShape2D_0a02c")
+one_way_collision = true

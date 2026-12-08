@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bohaigf3rf4xn"]
+
+[ext_resource type="Theme" uid="uid://k1w5i4jqh3b6" path="res://menu_theme.tres" id="1_7ls63"]
+[ext_resource type="Script" uid="uid://bxkyfbqcsw2h2" path="res://instructions_menu.gd" id="2_tsl5p"]
+
+[node name="InstructionsMenu" type="Control" unique_id=1461810738]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7ls63")
+script = ExtResource("2_tsl5p")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1560973606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=337410580]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=2101236193]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1248774468]
+layout_mode = 2
+text = "Instructions"
+
+[node name="TextLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=236979326]
+layout_mode = 2
+text = "Objectif : 
+Récupérer le plus de papillons possibles sans tomber ou être attaqué(e).
+
+Commandes : 
+Flèches droite/gauche ou A/D pour se déplacer.
+Flèche du haut ou espace pour sauter.
+J pour attaquer. 
+W pour monter un mur. 
+Ctrl P pour mettre en pause. 
+Ctrl M pour couper ou remettre le son.
+
+"
+
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2109464385]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retour"

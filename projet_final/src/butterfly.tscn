@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dia0d0v637p7f"]
+
+[ext_resource type="Script" uid="uid://cmnf7sxbbfn7n" path="res://butterfly.gd" id="1_fn0p1"]
+[ext_resource type="Texture2D" uid="uid://1f1rpd1x4sd5" path="res://assets/ailes.png" id="1_l7i6p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn0p1"]
+atlas = ExtResource("1_l7i6p")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tstti"]
+atlas = ExtResource("1_l7i6p")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7i6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn0p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tstti")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(32, 20)
+
+[node name="Area2D" type="Area2D" unique_id=163789250]
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("1_fn0p1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=465555564]
+position = Vector2(10.000002, 4.9999905)
+scale = Vector2(1.8333334, 1.4166675)
+sprite_frames = SubResource("SpriteFrames_l7i6p")
+autoplay = "default"
+frame_progress = 0.049473964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=429647005]
+position = Vector2(10, 4)
+shape = SubResource("RectangleShape2D_272bh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

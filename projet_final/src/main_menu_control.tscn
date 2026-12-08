@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bayav78sc6efi"]
+
+[ext_resource type="Theme" uid="uid://k1w5i4jqh3b6" path="res://menu_theme.tres" id="1_makkp"]
+[ext_resource type="Script" uid="uid://bbrkhb7qgb7n8" path="res://main_menu_control.gd" id="1_ox6n5"]
+[ext_resource type="Texture2D" uid="uid://4vfavsmhrx18" path="res://assets/fond_menu.png" id="2_h1tmg"]
+[ext_resource type="PackedScene" uid="uid://claj251u60d5e" path="res://options_menu_control.tscn" id="3_h1tmg"]
+[ext_resource type="PackedScene" uid="uid://bohaigf3rf4xn" path="res://instructions_menu.tscn" id="5_1rgl0"]
+
+[node name="MainMenuControl" type="Control" unique_id=1319732456]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_makkp")
+script = ExtResource("1_ox6n5")
+
+[node name="BackgroundTextureRect" type="TextureRect" parent="." unique_id=193710064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_h1tmg")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=612414369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=944092900]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=102625781]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2034687341]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jouer"
+
+[node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=576882592]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Options"
+
+[node name="InstructionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=891192086]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Instructions"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=939087931]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quitter"
+
+[node name="OptionsMenuControl" parent="." unique_id=1263417326 instance=ExtResource("3_h1tmg")]
+layout_mode = 1
+
+[node name="InstructionsMenu" parent="." unique_id=1461810738 instance=ExtResource("5_1rgl0")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 529.0
+offset_top = 337.0
+offset_right = 622.0
+offset_bottom = 337.0
+grow_horizontal = 1
+grow_vertical = 1

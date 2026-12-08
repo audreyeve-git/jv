@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dko6sdx1upmej"]
+
+[ext_resource type="Script" uid="uid://jv0olqd6flt7" path="res://pause_menu.gd" id="1_hdmo1"]
+[ext_resource type="Theme" uid="uid://k1w5i4jqh3b6" path="res://menu_theme.tres" id="2_05uyy"]
+[ext_resource type="PackedScene" uid="uid://claj251u60d5e" path="res://options_menu_control.tscn" id="2_nwcfo"]
+[ext_resource type="PackedScene" uid="uid://bohaigf3rf4xn" path="res://instructions_menu.tscn" id="4_p81d2"]
+
+[sub_resource type="Theme" id="Theme_nwcfo"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1770398306]
+process_mode = 3
+script = ExtResource("1_hdmo1")
+
+[node name="Root" type="Control" parent="." unique_id=509982300]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_05uyy")
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=865720343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_05uyy")
+color = Color(0, 0, 0, 0.7372549)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root" unique_id=1825964121]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -81.0
+offset_top = -48.0
+offset_right = 73.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer" unique_id=1253421104]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/CenterContainer/VBoxContainer" unique_id=590835477]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Pause"
+
+[node name="ResumeButton" type="Button" parent="Root/CenterContainer/VBoxContainer" unique_id=1873010890]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reprendre"
+
+[node name="OptionsButton" type="Button" parent="Root/CenterContainer/VBoxContainer" unique_id=595785816]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Options"
+
+[node name="InstructionsButton" type="Button" parent="Root/CenterContainer/VBoxContainer" unique_id=267485304]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Instructions"
+
+[node name="MainMenuButton" type="Button" parent="Root/CenterContainer/VBoxContainer" unique_id=1582941779]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menu principal"
+
+[node name="OptionsMenuControl" parent="." unique_id=1263417326 instance=ExtResource("2_nwcfo")]
+theme = SubResource("Theme_nwcfo")
+
+[node name="InstructionsMenu" parent="." unique_id=1461810738 instance=ExtResource("4_p81d2")]

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dtqv1iusolb2j"]
+
+[ext_resource type="Theme" uid="uid://k1w5i4jqh3b6" path="res://menu_theme.tres" id="1_3wcc1"]
+[ext_resource type="Texture2D" uid="uid://4vfavsmhrx18" path="res://assets/fond_menu.png" id="2_jvrxn"]
+[ext_resource type="Script" uid="uid://db8crnn0kqobk" path="res://end_scene.gd" id="2_vitp6"]
+
+[node name="EndScene" type="Control" unique_id=529073034]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3wcc1")
+script = ExtResource("2_vitp6")
+
+[node name="Fond" type="TextureRect" parent="." unique_id=230512877]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jvrxn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=338431332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=65272239]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=237951265]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Victoire !"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1285360820]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Les papillons ont été sauvés !"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=224090395]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Réessayer le niveau"
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=135072070]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Recommencer du début"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1280878375]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retour au menu principal"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=790879526]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quitter"

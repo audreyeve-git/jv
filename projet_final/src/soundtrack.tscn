@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bronfpecajyff"]
+
+[ext_resource type="AudioStream" uid="uid://cbt7l3kwfllwn" path="res://assets/soundtrack.mp3" id="1_14doj"]
+[ext_resource type="Script" uid="uid://chphn13ixjtxv" path="res://soundtrack.gd" id="2_ni1aa"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1651502649]
+process_mode = 3
+stream = ExtResource("1_14doj")
+autoplay = true
+bus = &"Musique"
+parameters/looping = true
+script = ExtResource("2_ni1aa")
