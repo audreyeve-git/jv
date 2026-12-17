@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://claj251u60d5e" path="res://options_menu_control.tscn" id="3_h1tmg"]
 [ext_resource type="Texture2D" uid="uid://o2480gbywimi" path="res://titre.png" id="4_gf6c3"]
 [ext_resource type="PackedScene" uid="uid://bohaigf3rf4xn" path="res://instructions_menu.tscn" id="5_1rgl0"]
+[ext_resource type="PackedScene" uid="uid://vcsay18dquex" path="res://level_select_menu.tscn" id="7_b47yg"]
 
 [node name="MainMenuControl" type="Control" unique_id=1319732456]
 layout_mode = 3
@@ -63,6 +64,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Jouer"
 
+[node name="LevelsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1659469319]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choisir le niveau"
+
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=576882592]
 unique_name_in_owner = true
 layout_mode = 2
@@ -92,3 +98,6 @@ offset_right = 622.0
 offset_bottom = 337.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="LevelSelectMenu" parent="." unique_id=1858877687 instance=ExtResource("7_b47yg")]
+layout_mode = 1
