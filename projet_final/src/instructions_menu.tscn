@@ -3,6 +3,13 @@
 [ext_resource type="Theme" uid="uid://k1w5i4jqh3b6" path="res://menu_theme.tres" id="1_7ls63"]
 [ext_resource type="Script" uid="uid://bxkyfbqcsw2h2" path="res://instructions_menu.gd" id="2_tsl5p"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsl5p"]
+bg_color = Color(0.08235294, 0.023529412, 0.13725491, 0.827451)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="InstructionsMenu" type="Control" unique_id=1461810738]
 visible = false
 layout_mode = 3
@@ -24,30 +31,54 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=337410580]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tsl5p")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=2101236193]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1790099787]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=2101236193]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1248774468]
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1248774468]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6111852, 1, 0.5946524, 1)
+theme_override_font_sizes/font_size = 28
 text = "Instructions"
 
-[node name="TextLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=236979326]
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2024780260]
+custom_minimum_size = Vector2(900, 350)
 layout_mode = 2
-text = "Objectif : 
-Récupérer le plus de papillons possibles sans tomber ou être attaqué(e).
 
-Commandes : 
-Flèches droite/gauche ou A/D pour se déplacer.
-Flèche du haut ou espace pour sauter.
-J pour attaquer. 
-W pour monter un mur. 
+[node name="TextLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=236979326]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+text = "Objectif et règlements : 
+L'objectif est de récupérer le plus de papillons possibles sans tomber ou être attaqué(e). Le personnage peut sauter sur les ennemis sans conséquence, mais s'il se fait toucher par le côté sans être en train d'attaquer, il perd une vie. Les ennemis ont une seule vie alors que le personnage en a trois. Il peut récupérer des sacs de poussière de fée pour récupérer une vie. Il ne peut pas accumuler plus que trois vies. 
+
+Commandes de jeu :
+RÉCUPÉRER UN PAPILLON : le toucher. Le papillon suivra automatiquement le personnage et un papillon s'ajoutera au compte en haut à gauche.
+SE DÉPLACER VERS LA DROITE : flèche droite ou D.
+SE DÉPLACER VERS LA GAUCHE : flèche gauche ou A.
+SAUTER : flèche du haut ou espace.
+ATTAQUER : J ou clic molette de la souris. Il faut être à côté de l'ennemi pour l'attaquer. 
+MARCHER SUR UN MUR VERS LE HAUT : W ou clic gauche de la souris. Il faut d'abord sauter et se diriger vers le mur (se déplacer vers la droite ou vers la gauche).
+MARCHER SUR LE MUR VERS LE BAS : S ou clic droit de la souris. Utiliser la même méthode que pour marcher vers le haut.
+
+Autres commandes :
 Ctrl P pour mettre en pause. 
-Ctrl M pour couper ou remettre le son.
-
+Ctrl M pour couper ou remettre le son. 
+F12 ou Ctrl 1 pour afficher les données de débogage. 
+Ctrl Shift pour arriver directement à l'écran de victoire. 
+Crtl Alt pour arriver directement à l'écran de défaite. 
 "
+autowrap_mode = 3
 
-[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2109464385]
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2109464385]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Retour"

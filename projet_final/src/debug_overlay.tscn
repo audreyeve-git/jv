@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b0d3l5w1n2oh4"]
+
+[ext_resource type="Script" uid="uid://6h36h4rjeeu" path="res://debug_overlay.gd" id="1_t3oe4"]
+
+[node name="DebugOverlay" type="CanvasLayer" unique_id=369913136]
+layer = 10
+script = ExtResource("1_t3oe4")
+
+[node name="DebugLabel" type="Label" parent="." unique_id=1696779800]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.36078432, 0.101960786, 0.59607846, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2

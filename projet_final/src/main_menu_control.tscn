@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bbrkhb7qgb7n8" path="res://main_menu_control.gd" id="1_ox6n5"]
 [ext_resource type="Texture2D" uid="uid://4vfavsmhrx18" path="res://assets/fond_menu.png" id="2_h1tmg"]
 [ext_resource type="PackedScene" uid="uid://claj251u60d5e" path="res://options_menu_control.tscn" id="3_h1tmg"]
+[ext_resource type="Texture2D" uid="uid://o2480gbywimi" path="res://titre.png" id="4_gf6c3"]
 [ext_resource type="PackedScene" uid="uid://bohaigf3rf4xn" path="res://instructions_menu.tscn" id="5_1rgl0"]
 
 [node name="MainMenuControl" type="Control" unique_id=1319732456]
@@ -25,11 +26,29 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_h1tmg")
 
+[node name="Title" type="TextureRect" parent="." unique_id=2069351736]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -776.0
+offset_top = 62.0
+offset_right = -385.0
+offset_bottom = 299.0
+grow_horizontal = 0
+texture = ExtResource("4_gf6c3")
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=612414369]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.5
+offset_top = -65.5
+offset_right = 46.5
+offset_bottom = 65.5
 grow_horizontal = 2
 grow_vertical = 2
 

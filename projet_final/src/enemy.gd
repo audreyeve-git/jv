@@ -40,5 +40,5 @@ func die() -> void:
 	$Area2D.set_deferred("monitoring", false)
 	velocity = Vector2(0, DEATH_HOP)
 	$AnimatedSprite2D.flip_v = true
-	await get_tree().create_timer(2.0).timeout    # on le laisse tomber hors de l'écran
+	await get_tree().create_timer(2.0).timeout
 	queue_free()

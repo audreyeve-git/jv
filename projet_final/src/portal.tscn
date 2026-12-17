@@ -28,6 +28,7 @@ size = Vector2(101, 96)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_ef3v5")
+required_butterflies = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=112647192]
 material = SubResource("ShaderMaterial_0ryv5")

@@ -88,8 +88,8 @@ autoscroll = Vector2(20, 0)
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1899935827]
 z_index = -1
 texture_repeat = 2
-position = Vector2(449.99988, -457)
-scale = Vector2(4.707905, 6.109375)
+position = Vector2(449.99988, -378.00006)
+scale = Vector2(4.707905, 6.726562)
 texture = ExtResource("7_65or1")
 
 [node name="butterfly1" parent="." unique_id=163789250 instance=ExtResource("8_lhbbi")]
@@ -130,7 +130,6 @@ visible = false
 [node name="portal" parent="." unique_id=945318415 instance=ExtResource("11_1pe0h")]
 position = Vector2(4752, -684)
 next_level = "uid://ceht6fitckbpk"
-required_butterflies = 1
 
 [node name="enemy1" parent="." unique_id=589735157 instance=ExtResource("5_ggavl")]
 position = Vector2(-165, -39)
@@ -138,7 +137,7 @@ position = Vector2(-165, -39)
 [node name="enemy2" parent="." unique_id=517337630 instance=ExtResource("5_ggavl")]
 position = Vector2(1791, -611)
 
-[node name="Area2D" parent="." unique_id=1650883266 instance=ExtResource("4_sof0w")]
+[node name="fairyDust" parent="." unique_id=1650883266 instance=ExtResource("4_sof0w")]
 position = Vector2(530, -649)
 
 [node name="enemy3" parent="." unique_id=183695405 instance=ExtResource("5_ggavl")]

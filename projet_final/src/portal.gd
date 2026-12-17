@@ -8,6 +8,7 @@ extends Area2D
 @onready var particles : CPUParticles2D = $CPUParticles2D
 
 var is_open := false
+var finished := false
 
 func _ready() -> void:
 	GameState.set_required(required_butterflies)
@@ -23,13 +24,15 @@ func _update_state() -> void:
 	sprite.modulate = Color.WHITE if is_open else Color(0.4, 0.4, 0.4, 0.6)
 
 func _on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("player") or not is_open:
+	if finished or not body.is_in_group("player") or not is_open:
 		return
 	if is_final:
+		finished = true
 		GameState.show_end(GameState.Ending.WIN)
 		return
 	if next_level == "":
 		push_warning("Le portail n'a pas de niveau suivant.")
 		return
-	Sfx.play(Sfx.VICTORY)
-	get_tree().change_scene_to_file.call_deferred(next_level)
+	finished = true
+	GameState.next_level_path = next_level
+	GameState.show_end(GameState.Ending.LEVEL)

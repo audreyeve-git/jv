@@ -6,7 +6,7 @@ signal butterflies_changed(count : int)
 signal required_changed(required : int)
 signal level_started(number : int)
 
-enum Ending { WIN, LOSE }
+enum Ending { WIN, LOSE, LEVEL }
 
 const MAX_LIVES : int = 3
 const TOTAL_LEVELS : int = 3
@@ -20,6 +20,7 @@ var required_butterflies : int = 0
 var level_number : int = 1
 var current_level : String = FIRST_LEVEL
 var ending : Ending = Ending.LOSE
+var next_level_path : String = ""
 
 func _ready() -> void:
 	game_over.connect(_on_game_over)
@@ -45,11 +46,10 @@ func reset() -> void: #nouvelle partie = 3 vies
 func lose_life() -> void: #touché par un ennemi = -1 vie
 	lives = maxi(lives - 1, 0)
 	lives_changed.emit(lives)
-	print("Vies : ", lives)
 	if lives == 0:
 		game_over.emit()
 
-func kill() -> void: # tomber = mort
+func kill() -> void: #tomber = mort
 	lives = 0
 	lives_changed.emit(lives)
 	game_over.emit()
@@ -59,7 +59,6 @@ func gain_life() -> bool: #false si vies pleines
 		return false
 	lives += 1
 	lives_changed.emit(lives)
-	print("Vies : ", lives)
 	return true
 
 func add_butterfly() -> void:
@@ -83,6 +82,9 @@ func retry_level() -> void:
 func restart_game() -> void:
 	reset()
 	get_tree().change_scene_to_file(FIRST_LEVEL)
+
+func go_next_level() -> void:
+	get_tree().change_scene_to_file(next_level_path)
 
 #RACCOURCIS SCÈNES DE FIN
 func _unhandled_input(event: InputEvent) -> void:

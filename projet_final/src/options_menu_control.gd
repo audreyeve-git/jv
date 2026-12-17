@@ -12,7 +12,7 @@ var music_bus : int = AudioServer.get_bus_index("Musique")
 var sfx_bus : int = AudioServer.get_bus_index("Effets")
 
 func _ready() -> void:
-	# Affiche le volume actuel des bus sur les curseurs
+	# Afficher le volume actuel des bus sur les curseurs
 	music_slider.value = db_to_linear(AudioServer.get_bus_volume_db(music_bus))
 	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus))
 

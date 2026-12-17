@@ -1,6 +1,5 @@
 extends Control
 
-# Associer les btn
 @onready var start_button: Button = %StartButton
 @onready var options_button: Button = %OptionsButton
 @onready var quit_button: Button = %QuitButton
@@ -9,7 +8,6 @@ extends Control
 @onready var instructions_button : Button = %InstructionsButton
 @onready var instructions_menu : InstructionsMenu = $InstructionsMenu
 
-# Brancher les btn aux fct
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
 	options_button.pressed.connect(_on_options_pressed)

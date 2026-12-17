@@ -5,7 +5,7 @@ extends CanvasLayer
 @onready var options_button : Button = %OptionsButton
 @onready var main_menu_button : Button = %MainMenuButton
 @onready var options_menu : OptionsMenu = $OptionsMenuControl
-@onready var menu_box : Control = $Root/CenterContainer ######
+@onready var menu_box : Control = $Root/CenterContainer
 @onready var instructions_button : Button = %InstructionsButton
 @onready var instructions_menu : InstructionsMenu = $InstructionsMenu
 

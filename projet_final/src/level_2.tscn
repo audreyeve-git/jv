@@ -175,4 +175,3 @@ position = Vector2(6191, -170)
 [node name="portal" parent="." unique_id=945318415 instance=ExtResource("13_xbcdb")]
 position = Vector2(7163, -862)
 next_level = "uid://bepx7lj6rpmx8"
-required_butterflies = 1

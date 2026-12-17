@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://cc4w40xac4kdq" path="res://player_wall.gd" id="10_606se"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4flbx"]
-size = Vector2(62.875, 49.8125)
+size = Vector2(62.875, 47.90625)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
 atlas = ExtResource("3_hqtel")
@@ -141,7 +141,7 @@ collision_layer = 2
 script = ExtResource("1_onrkg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=978829089]
-position = Vector2(0, 1)
+position = Vector2(0, 0.046875)
 shape = SubResource("RectangleShape2D_4flbx")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1003301123]

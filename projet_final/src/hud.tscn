@@ -54,6 +54,6 @@ text = "Papillons : 0"
 [node name="LevelLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2143284803]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.36104646, 0.102294795, 0.59607846, 1)
+theme_override_colors/font_color = Color(0.36078432, 0.101960786, 0.59607846, 1)
 theme_override_font_sizes/font_size = 20
 text = "Niveau 1/3"

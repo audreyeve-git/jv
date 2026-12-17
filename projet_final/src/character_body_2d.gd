@@ -61,7 +61,7 @@ func _update_sprite(delta: float) -> void:
 	var target_offset : Vector2 = Vector2.ZERO
 
 	if wall_dir != 0.0:
-		target_rotation = -wall_dir * deg_to_rad(90.0)       # pieds vers le mur
+		target_rotation = -wall_dir * deg_to_rad(90.0) # pieds vers le mur
 		target_offset = Vector2(wall_dir * WALL_GAP, 0.0)
 	elif direction != 0.0:
 		animated_sprite.flip_h = direction < 0.0

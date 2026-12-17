@@ -31,6 +31,7 @@ layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=753547537]
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "Options"
 
 [node name="MusicLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1292248509]
